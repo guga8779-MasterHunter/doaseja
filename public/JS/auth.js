@@ -83,8 +83,22 @@ if (formCadastro) {
             formCadastro.reset();
 
             setTimeout(() => {
-                window.location.href = 'login.html';
-            }, 1500);
+
+            const retorno = sessionStorage.getItem('retornoLogin');
+
+            sessionStorage.removeItem('retornoLogin');
+
+            // Permitir somente destinos internos autorizados
+            const destinoValido = retorno && (
+                /^detalhes\.html\?id=\d+$/.test(retorno) ||
+                retorno === 'publicar.html' ||
+                retorno === 'minhas-doacoes.html'
+            );
+
+            window.location.href =
+                destinoValido ? retorno : 'index.html';
+
+              }, 1000);
 
         } catch (erro) {
 

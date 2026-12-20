@@ -58,7 +58,10 @@ async function carregarCategorias() {
 
             // Selecionar categoria ao clicar
             card.addEventListener('click', () => {
+
                 filtroCategoria.value = categoria.id_categoria;
+
+                carregarDoacoes();
 
                 document.getElementById('doacoes')
                     .scrollIntoView({ behavior: 'smooth' });
@@ -83,23 +86,40 @@ async function carregarCategorias() {
     }
 }
 
-// Pesquisa provisória
-document.getElementById('form-pesquisa')
-    .addEventListener('submit', evento => {
+// Organizar os filtros da pesquisa
+function obterFiltros() {
 
-        evento.preventDefault();
+    const filtros = new URLSearchParams();
 
-        document.getElementById('doacoes')
-            .scrollIntoView({ behavior: 'smooth' });
+    const campos = {
+
+        palavra_chave: document
+            .getElementById('campo-pesquisa').value.trim(),
+
+        categoria: document
+            .getElementById('filtro-categoria').value,
+
+        cidade: document
+            .getElementById('filtro-cidade').value.trim(),
+
+        estado: document
+            .getElementById('filtro-estado').value
+            .trim().toUpperCase(),
+
+        bairro: document
+            .getElementById('filtro-bairro').value.trim()
+    };
+
+    Object.entries(campos).forEach(([chave, valor]) => {
+
+        if (valor) {
+
+            filtros.set(chave, valor);
+        }
     });
 
-// Filtro provisório
-document.getElementById('botao-filtrar')
-    .addEventListener('click', () => {
-
-        listaDoacoes.textContent =
-            'A pesquisa será disponibilizada em breve.';
-    });
+    return filtros;
+}
 
 // Atualizar ano do rodapé
 document.getElementById('ano-atual').textContent =
@@ -246,8 +266,112 @@ function criarCardDoacao(doacao) {
     return card;
 }
 
-// Carregar doações ao iniciar a página
-carregarDoacoes();
+
+// Controlar pesquisas simultâneas
+let pesquisaAtual;
+
+// Consultar doações com filtros
+async function carregarDoacoes() {
+
+    if (pesquisaAtual) {
+
+        pesquisaAtual.abort();
+    }
+
+    const controlador = new AbortController();
+
+    pesquisaAtual = controlador;
+
+    const totalResultados = document.getElementById(
+        'total-resultados'
+    );
+
+    listaDoacoes.textContent = 'Carregando doações...';
+
+    totalResultados.textContent = '';
+
+    try {
+
+        const filtros = obterFiltros();
+
+        const resposta = await fetch(
+
+            `/api/doacoes?${filtros.toString()}`,
+
+            {
+                signal: controlador.signal
+            }
+        );
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok) {
+
+            throw new Error(
+                resultado.mensagem ||
+                'Falha ao pesquisar doações.'
+            );
+        }
+
+        if (controlador.signal.aborted) {
+            return;
+        }
+
+        const doacoes = resultado;
+
+        listaDoacoes.replaceChildren();
+
+        // Informar quantidade de resultados
+        totalResultados.textContent =
+            doacoes.length === 1
+                ? '1 doação encontrada'
+                : `${doacoes.length} doações encontradas`;
+
+        // Nenhum resultado encontrado
+        if (doacoes.length === 0) {
+
+            const mensagem = document.createElement('div');
+
+            mensagem.className = 'sem-resultados';
+
+            const titulo = document.createElement('h3');
+
+            titulo.textContent = 'Nenhuma doação encontrada';
+
+            const texto = document.createElement('p');
+
+            texto.textContent =
+                'Tente utilizar outras palavras ou remover alguns filtros.';
+
+            mensagem.append(titulo, texto);
+
+            listaDoacoes.appendChild(mensagem);
+
+            return;
+        }
+
+        // Exibir os cards encontrados
+        doacoes.forEach(doacao => {
+
+            listaDoacoes.appendChild(
+                criarCardDoacao(doacao)
+            );
+
+        });
+
+    } catch (erro) {
+
+        if (erro.name === 'AbortError') {
+            return;
+        }
+
+        console.error(erro);
+
+        listaDoacoes.textContent =
+            erro.message || 'Não foi possível pesquisar doações.';
+    }
+}
+
 
 
 // Atualizar menu de autenticação
@@ -326,3 +450,40 @@ async function atualizarMenuUsuario() {
 atualizarMenuUsuario();
 
 
+// Pesquisar por palavra-chave
+document.getElementById('form-pesquisa')
+    .addEventListener('submit', evento => {
+
+        evento.preventDefault();
+
+        carregarDoacoes();
+
+        document.getElementById('doacoes')
+            .scrollIntoView({ behavior: 'smooth' });
+    });
+
+// Aplicar filtros
+document.getElementById('botao-filtrar')
+    .addEventListener('click', () => {
+
+        carregarDoacoes();
+    });
+
+// Limpar todos os filtros
+document.getElementById('botao-limpar')
+    .addEventListener('click', () => {
+
+        document.getElementById('campo-pesquisa').value = '';
+
+        document.getElementById('filtro-categoria').value = '';
+
+        document.getElementById('filtro-cidade').value = '';
+
+        document.getElementById('filtro-estado').value = '';
+
+        document.getElementById('filtro-bairro').value = '';
+
+        carregarDoacoes();
+    });
+
+    

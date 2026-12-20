@@ -2,11 +2,51 @@
 const pool = require('../config/database');
 const fs = require('fs/promises');
 
-// Consultar doações disponíveis
+
+// Consultar doações com filtros opcionais
 async function listarDoacoes(req, res) {
+
     try {
 
-        const sql = `
+        const {
+            palavra_chave = '',
+            categoria = '',
+            cidade = '',
+            estado = '',
+            bairro = ''
+        } = req.query;
+
+        // Validar parâmetros recebidos
+        const filtros = [
+            palavra_chave,
+            categoria,
+            cidade,
+            estado,
+            bairro
+        ];
+
+        if (filtros.some(filtro =>
+            typeof filtro !== 'string'
+        )) {
+
+            return res.status(400).json({
+                mensagem: 'Filtros inválidos.'
+            });
+        }
+
+        if (
+            palavra_chave.length > 120 ||
+            cidade.length > 100 ||
+            bairro.length > 100 ||
+            estado.length > 2
+        ) {
+
+            return res.status(400).json({
+                mensagem: 'Um dos filtros excede o tamanho permitido.'
+            });
+        }
+
+        let sql = `
             SELECT
                 d.id_doacao,
                 d.titulo,
@@ -34,24 +74,104 @@ async function listarDoacoes(req, res) {
 
             WHERE d.status_publicacao = 'APROVADA'
                 AND d.status_doacao = 'DISPONIVEL'
+        `;
 
+        const parametros = [];
+
+        // Pesquisa por palavra-chave
+        if (palavra_chave.trim()) {
+
+            sql += `
+                AND (
+                    d.titulo LIKE ?
+                    OR d.descricao LIKE ?
+                )
+            `;
+
+            const termo = `%${palavra_chave.trim()}%`;
+
+            parametros.push(termo, termo);
+        }
+
+        // Filtro por categoria
+        if (categoria.trim()) {
+
+            const categoriaId = Number(categoria);
+
+            if (
+                !Number.isSafeInteger(categoriaId) ||
+                categoriaId <= 0
+            ) {
+
+                return res.status(400).json({
+                    mensagem: 'Categoria inválida.'
+                });
+            }
+
+            sql += ' AND d.id_categoria = ?';
+
+            parametros.push(categoriaId);
+        }
+
+        // Filtro por cidade
+        if (cidade.trim()) {
+
+            sql += ' AND d.cidade LIKE ?';
+
+            parametros.push(`%${cidade.trim()}%`);
+        }
+
+        // Filtro por estado
+        if (estado.trim()) {
+
+            const uf = estado.trim().toUpperCase();
+
+            if (!estadosValidos.includes(uf)) {
+
+                return res.status(400).json({
+                    mensagem: 'Estado inválido.'
+                });
+            }
+
+            sql += ' AND d.estado = ?';
+
+            parametros.push(uf);
+        }
+
+        // Filtro por bairro
+        if (bairro.trim()) {
+
+            sql += ' AND d.bairro LIKE ?';
+
+            parametros.push(`%${bairro.trim()}%`);
+        }
+
+        // Ordenar pelas publicações mais recentes
+        sql += `
             ORDER BY d.data_publicacao DESC,
                      d.id_doacao DESC
         `;
 
-        const [doacoes] = await pool.query(sql);
+        const [doacoes] = await pool.execute(
+            sql,
+            parametros
+        );
 
-        res.status(200).json(doacoes);
+        return res.status(200).json(doacoes);
 
     } catch (erro) {
 
-        console.error('Erro ao consultar doações:', erro.message);
+        console.error(
+            'Erro ao pesquisar doações:',
+            erro.message
+        );
 
-        res.status(500).json({
-            mensagem: 'Erro ao consultar doações.'
+        return res.status(500).json({
+            mensagem: 'Erro ao pesquisar doações.'
         });
     }
 }
+
 
 
 // Estados brasileiros
@@ -463,10 +583,160 @@ async function atualizarStatus(req, res) {
 }
 
 
+// Consultar detalhes de uma doação
+async function detalharDoacao(req, res) {
+
+    try {
+
+        const idDoacao = Number(req.params.id);
+
+        if (
+            !Number.isSafeInteger(idDoacao) ||
+            idDoacao <= 0
+        ) {
+
+            return res.status(400).json({
+                mensagem: 'Identificador inválido.'
+            });
+        }
+
+        const [doacoes] = await pool.execute(
+
+            `SELECT
+                d.id_doacao,
+                d.titulo,
+                d.descricao,
+                d.cidade,
+                d.estado,
+                d.bairro,
+                d.status_doacao,
+                d.data_publicacao,
+                d.id_categoria,
+                c.nome AS categoria,
+                u.nome AS doador
+
+             FROM doacao d
+
+             INNER JOIN categoria c
+                ON d.id_categoria = c.id_categoria
+
+             INNER JOIN usuario u
+                ON d.id_usuario = u.id_usuario
+
+             WHERE d.id_doacao = ?
+                AND d.status_publicacao = 'APROVADA'
+                AND d.status_doacao = 'DISPONIVEL'`,
+
+            [idDoacao]
+        );
+
+        if (doacoes.length === 0) {
+
+            return res.status(404).json({
+                mensagem: 'Doação não encontrada ou indisponível.'
+            });
+        }
+
+        // Consultar todas as imagens
+        const [imagens] = await pool.execute(
+
+            `SELECT url_imagem
+             FROM imagem_doacao
+             WHERE id_doacao = ?
+             ORDER BY id_imagem`,
+
+            [idDoacao]
+        );
+
+        const doacao = doacoes[0];
+
+        doacao.imagens = imagens.map(
+            imagem => imagem.url_imagem
+        );
+
+        return res.status(200).json(doacao);
+
+    } catch (erro) {
+
+        console.error(
+            'Erro ao consultar detalhes:',
+            erro.message
+        );
+
+        return res.status(500).json({
+            mensagem: 'Erro ao consultar detalhes da doação.'
+        });
+    }
+}
+
+
+// Consultar contato do doador
+async function consultarContato(req, res) {
+
+    try {
+
+        const idDoacao = Number(req.params.id);
+
+        if (
+            !Number.isSafeInteger(idDoacao) ||
+            idDoacao <= 0
+        ) {
+
+            return res.status(400).json({
+                mensagem: 'Identificador inválido.'
+            });
+        }
+
+        const [doacoes] = await pool.execute(
+
+            `SELECT
+                u.nome AS doador,
+                u.telefone
+
+             FROM doacao d
+
+             INNER JOIN usuario u
+                ON d.id_usuario = u.id_usuario
+
+             WHERE d.id_doacao = ?
+                AND d.status_publicacao = 'APROVADA'
+                AND d.status_doacao = 'DISPONIVEL'`,
+
+            [idDoacao]
+        );
+
+        if (doacoes.length === 0) {
+
+            return res.status(404).json({
+                mensagem: 'Doação não encontrada ou indisponível.'
+            });
+        }
+
+        res.setHeader('Cache-Control', 'no-store');
+
+        return res.status(200).json(doacoes[0]);
+
+    } catch (erro) {
+
+        console.error(
+            'Erro ao consultar contato:',
+            erro.message
+        );
+
+        return res.status(500).json({
+            mensagem: 'Não foi possível consultar o contato.'
+        });
+    }
+}
+
+
+
 
 module.exports = {
     listarDoacoes,
     publicarDoacao,
     minhasDoacoes,
-    atualizarStatus
+    atualizarStatus,
+    detalharDoacao,
+    consultarContato
 };

@@ -92,5 +92,18 @@ router.get('/minhas/imagens/:arquivo', autenticar, async (req, res) => {
     }
 });
 
+// Consultar contato do doador
+router.get(
+    '/:id/contato',
+    autenticar,
+    doacaoController.consultarContato
+);
+
+// Consultar detalhes de uma doação
+router.get(
+    '/:id',
+    doacaoController.detalharDoacao
+);
+
 
 module.exports = router;
