@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro | Doase.ja</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body class="pagina-auth">
+
+    <main class="auth-container">
+
+        <a href="index.html" class="logo">
+            Doase<span>.ja</span>
+        </a>
+
+        <section class="auth-card">
+
+            <h1>Crie sua conta</h1>
+
+            <p class="subtitulo">
+                Faça parte de uma comunidade que transforma vidas.
+            </p>
+
+            <form id="form-cadastro">
+
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome"
+                           maxlength="100"
+                           autocomplete="name" required>
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email"
+                           maxlength="150"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="campo">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone"
+                           maxlength="20"
+                           autocomplete="tel" required>
+                </div>
+
+                <div class="campos-linha">
+
+                    <div class="campo">
+                        <label for="cidade">Cidade</label>
+                        <input type="text" id="cidade"
+                               maxlength="100" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="estado">Estado (UF)</label>
+                        <input type="text" id="estado"
+                               placeholder="PR"
+                               minlength="2"
+                               maxlength="2" required>
+                    </div>
+
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha"
+                           minlength="8"
+                           autocomplete="new-password" required>
+
+                    <small>Mínimo de 8 caracteres.</small>
+                </div>
+
+                <div class="campo">
+                    <label for="confirmar-senha">
+                        Confirmar senha
+                    </label>
+
+                    <input type="password"
+                           id="confirmar-senha"
+                           autocomplete="new-password" required>
+                </div>
+
+                <div id="mensagem"
+                     class="mensagem"
+                     role="status"
+                     aria-live="polite"></div>
+
+                <button type="submit" class="botao">
+                    Criar minha conta
+                </button>
+
+            </form>
+
+            <p class="auth-link">
+                Já possui uma conta?
+                <a href="login.html">Entrar</a>
+            </p>
+
+        </section>
+
+        <a href="index.html" class="voltar">
+            Voltar para a página inicial
+        </a>
+
+    </main>
+
+    <script src="JS/auth.js"></script>
+
+</body>
+</html>

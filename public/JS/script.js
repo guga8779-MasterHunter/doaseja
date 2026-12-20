@@ -249,3 +249,70 @@ function criarCardDoacao(doacao) {
 // Carregar doações ao iniciar a página
 carregarDoacoes();
 
+
+// Atualizar menu de autenticação
+async function atualizarMenuUsuario() {
+
+    const areaUsuario = document.getElementById('area-usuario');
+    const token = sessionStorage.getItem('token');
+
+    if (!areaUsuario || !token) {
+        return;
+    }
+
+    try {
+
+        const resposta = await fetch('/api/usuarios/perfil', {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        if (resposta.status === 401) {
+
+            sessionStorage.removeItem('token');
+            sessionStorage.removeItem('usuario');
+
+            return;
+        }
+
+        if (!resposta.ok) {
+            throw new Error('Erro ao consultar perfil.');
+        }
+
+        const usuario = await resposta.json();
+
+        areaUsuario.replaceChildren();
+
+        const saudacao = document.createElement('span');
+
+        saudacao.textContent =
+            `Olá, ${usuario.nome.split(' ')[0]}`;
+
+        const botaoSair = document.createElement('button');
+
+        botaoSair.type = 'button';
+        botaoSair.className = 'botao-sair';
+        botaoSair.textContent = 'Sair';
+
+        botaoSair.addEventListener('click', () => {
+
+            sessionStorage.removeItem('token');
+            sessionStorage.removeItem('usuario');
+
+            window.location.href = 'index.html';
+
+        });
+
+        areaUsuario.append(saudacao, botaoSair);
+
+    } catch (erro) {
+
+        console.error('Erro ao consultar perfil:', erro);
+
+    }
+}
+
+atualizarMenuUsuario();
+
+

@@ -4,6 +4,7 @@ const express = require('express');
 const path = require('path');
 const pool = require('./src/config/database');
 const rotasDoacoes = require('./src/routes/doacoes');
+const rotasUsuarios = require('./src/routes/usuarios');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -67,6 +68,10 @@ app.get('/api/categorias', async (req, res) => {
 
 // Rotas de doações
 app.use('/api/doacoes', rotasDoacoes);
+
+// Rotas de usuários
+app.use('/api/usuarios', rotasUsuarios);
+
 
 // Inicialização do servidor
 app.listen(PORT, () => {

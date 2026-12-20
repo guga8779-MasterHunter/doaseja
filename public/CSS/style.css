@@ -439,3 +439,172 @@ button {
 .doacao-conteudo .botao {
     margin-top: auto;
 }
+
+
+/* Páginas de autenticação */
+
+.pagina-auth {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        135deg,
+        var(--verde-claro),
+        var(--fundo)
+    );
+    padding: 35px 15px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+}
+
+.auth-container > .logo {
+    display: block;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 36px;
+}
+
+.auth-card {
+    background-color: var(--branco);
+    padding: 32px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+}
+
+.auth-card h1 {
+    font-size: 26px;
+    color: var(--verde-escuro);
+    margin-bottom: 8px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    color: var(--texto);
+    background-color: var(--branco);
+}
+
+.campo input:focus {
+    border-color: var(--verde);
+}
+
+.campo small {
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+.campos-linha {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+}
+
+.auth-card .botao {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.auth-link {
+    margin-top: 22px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.auth-link a {
+    color: var(--verde-escuro);
+    font-weight: 600;
+}
+
+.voltar {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--cinza);
+}
+
+/* Mensagens do sistema */
+
+.mensagem:empty {
+    display: none;
+}
+
+.mensagem {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.mensagem.sucesso {
+    background-color: #DDF2E5;
+    color: #176B45;
+}
+
+.mensagem.erro {
+    background-color: #FCE8E8;
+    color: #A52828;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+
+    .auth-card {
+        padding: 22px;
+    }
+
+    .campos-linha {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .auth-card h1 {
+        font-size: 23px;
+    }
+}
+
+#area-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.botao-sair {
+    background: transparent;
+    color: #A52828;
+    border: 1px solid #A52828;
+    border-radius: 6px;
+    padding: 7px 12px;
+}
+
+.botao-sair:hover {
+    background-color: #FCE8E8;
+}
+
+
