@@ -1,0 +1,251 @@
+
+// Elementos da interface
+const listaCategorias = document.getElementById('lista-categorias');
+const listaDoacoes = document.getElementById('lista-doacoes');
+const filtroCategoria = document.getElementById('filtro-categoria');
+
+// Ícones associados às categorias cadastradas
+const iconesCategorias = {
+    1: '🛋️',
+    2: '👕',
+    3: '🍳',
+    4: '💻',
+    5: '📚',
+    6: '🧸',
+    7: '🐾',
+    8: '📦'
+};
+
+// Consultar categorias através da API
+async function carregarCategorias() {
+    try {
+        const resposta = await fetch('/api/categorias');
+
+        if (!resposta.ok) {
+            throw new Error('Falha ao consultar categorias.');
+        }
+
+        const categorias = await resposta.json();
+
+        listaCategorias.replaceChildren();
+
+        if (categorias.length === 0) {
+            listaCategorias.textContent =
+                'Nenhuma categoria cadastrada.';
+            return;
+        }
+
+        categorias.forEach(categoria => {
+
+            // Criar card da categoria
+            const card = document.createElement('button');
+
+            card.type = 'button';
+            card.className = 'categoria-card';
+
+            const icone = document.createElement('span');
+            icone.className = 'categoria-icone';
+
+            icone.textContent =
+                iconesCategorias[categoria.id_categoria] || '📦';
+
+            icone.setAttribute('aria-hidden', 'true');
+
+            const titulo = document.createElement('h3');
+            titulo.textContent = categoria.nome;
+
+            card.append(icone, titulo);
+
+            // Selecionar categoria ao clicar
+            card.addEventListener('click', () => {
+                filtroCategoria.value = categoria.id_categoria;
+
+                document.getElementById('doacoes')
+                    .scrollIntoView({ behavior: 'smooth' });
+            });
+
+            listaCategorias.appendChild(card);
+
+            // Adicionar categoria ao filtro
+            const opcao = document.createElement('option');
+
+            opcao.value = categoria.id_categoria;
+            opcao.textContent = categoria.nome;
+
+            filtroCategoria.appendChild(opcao);
+        });
+
+    } catch (erro) {
+        console.error(erro);
+
+        listaCategorias.textContent =
+            'Não foi possível carregar as categorias.';
+    }
+}
+
+// Pesquisa provisória
+document.getElementById('form-pesquisa')
+    .addEventListener('submit', evento => {
+
+        evento.preventDefault();
+
+        document.getElementById('doacoes')
+            .scrollIntoView({ behavior: 'smooth' });
+    });
+
+// Filtro provisório
+document.getElementById('botao-filtrar')
+    .addEventListener('click', () => {
+
+        listaDoacoes.textContent =
+            'A pesquisa será disponibilizada em breve.';
+    });
+
+// Atualizar ano do rodapé
+document.getElementById('ano-atual').textContent =
+    new Date().getFullYear();
+
+// Inicialização da página
+carregarCategorias();
+
+
+// Consultar doações através da API
+async function carregarDoacoes() {
+
+    listaDoacoes.textContent = 'Carregando doações...';
+
+    try {
+
+        const resposta = await fetch('/api/doacoes');
+
+        if (!resposta.ok) {
+            throw new Error('Falha ao consultar doações.');
+        }
+
+        const doacoes = await resposta.json();
+
+        listaDoacoes.replaceChildren();
+
+        if (doacoes.length === 0) {
+
+            listaDoacoes.textContent =
+                'Nenhuma doação disponível no momento.';
+
+            return;
+        }
+
+        doacoes.forEach(doacao => {
+            const card = criarCardDoacao(doacao);
+
+            listaDoacoes.appendChild(card);
+        });
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        listaDoacoes.textContent =
+            'Não foi possível carregar as doações.';
+    }
+}
+
+// Criar card de uma doação
+function criarCardDoacao(doacao) {
+
+    const card = document.createElement('article');
+    card.className = 'doacao-card';
+
+    // Imagem alternativa
+    const placeholder = document.createElement('div');
+
+    placeholder.className = 'imagem-placeholder';
+
+    placeholder.textContent =
+        iconesCategorias[doacao.id_categoria] || '📦';
+
+    placeholder.setAttribute('aria-hidden', 'true');
+
+    // Verificar se existe uma imagem local cadastrada
+    if (
+        doacao.imagem &&
+        /^(imagens|uploads)\/[\w./-]+$/i.test(doacao.imagem) &&
+        !doacao.imagem.includes('..')
+    ) {
+
+        const imagem = document.createElement('img');
+
+        imagem.className = 'doacao-imagem';
+        imagem.alt = doacao.titulo;
+        imagem.loading = 'lazy';
+
+        // Exibir alternativa caso a imagem não exista
+        imagem.addEventListener('error', () => {
+            imagem.replaceWith(placeholder);
+        });
+
+        imagem.src = '/' + doacao.imagem;
+
+        card.appendChild(imagem);
+
+    } else {
+
+        card.appendChild(placeholder);
+    }
+
+    // Conteúdo do card
+    const conteudo = document.createElement('div');
+    conteudo.className = 'doacao-conteudo';
+
+    // Etiqueta
+    const etiqueta = document.createElement('span');
+    etiqueta.className = 'etiqueta-gratuito';
+    etiqueta.textContent = 'Gratuito';
+
+    // Título
+    const titulo = document.createElement('h3');
+    titulo.textContent = doacao.titulo;
+
+    // Categoria
+    const categoria = document.createElement('p');
+    categoria.className = 'doacao-categoria';
+    categoria.textContent = doacao.categoria;
+
+    // Descrição
+    const descricao = document.createElement('p');
+    descricao.className = 'doacao-descricao';
+    descricao.textContent = doacao.descricao;
+
+    // Localização
+    const localizacao = document.createElement('p');
+    localizacao.className = 'localizacao';
+
+    localizacao.textContent =
+        `📍 ${doacao.bairro}, ${doacao.cidade} - ${doacao.estado}`;
+
+    // Botão de detalhes
+    const botao = document.createElement('a');
+
+    botao.className = 'botao';
+    botao.textContent = 'Ver detalhes';
+
+    botao.href =
+        `detalhes.html?id=${encodeURIComponent(doacao.id_doacao)}`;
+
+    // Organizar os elementos
+    conteudo.append(
+        etiqueta,
+        titulo,
+        categoria,
+        descricao,
+        localizacao,
+        botao
+    );
+
+    card.appendChild(conteudo);
+
+    return card;
+}
+
+// Carregar doações ao iniciar a página
+carregarDoacoes();
+

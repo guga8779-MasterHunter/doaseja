@@ -3,6 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const pool = require('./src/config/database');
+const rotasDoacoes = require('./src/routes/doacoes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -63,6 +64,9 @@ app.get('/api/categorias', async (req, res) => {
         });
     }
 });
+
+// Rotas de doações
+app.use('/api/doacoes', rotasDoacoes);
 
 // Inicialização do servidor
 app.listen(PORT, () => {

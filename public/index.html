@@ -1,64 +1,193 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doase.ja</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #F5F5F0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-        .container {
-            background-color: white;
-            padding: 40px;
-            margin: 20px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-        }
+    <meta name="description"
+          content="Doase.ja - Encontre doações e transforme vidas.">
 
-        h1 {
-            color: #269B70;
-            font-size: 42px;
-        }
+    <title>Doase.ja | Encontre e doe</title>
 
-        p {
-            color: #333B38;
-        }
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
-        .status {
-            background-color: #DDF2E5;
-            color: #176B45;
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 25px;
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="CSS/style.css">
 </head>
 
 <body>
 
-    <main class="container">
+    <!-- Cabeçalho -->
+    <header class="cabecalho">
+        <div class="container navegacao">
 
-        <h1>Doase.ja</h1>
+            <a href="index.html" class="logo">
+                Doase<span>.ja</span>
+            </a>
 
-        <p>Conectando pessoas. Transformando vidas.</p>
+            <nav class="menu" aria-label="Menu principal">
+                <a href="index.html">Início</a>
+                <a href="#categorias">Categorias</a>
+                <a href="#doacoes">Doações</a>
+                <a href="login.html">Entrar</a>
 
-        <div class="status">
-            Servidor iniciado com sucesso!
+                <a href="publicar.html" class="botao">
+                    + Quero doar
+                </a>
+            </nav>
+
         </div>
+    </header>
 
-        <p>Plataforma em desenvolvimento.</p>
+    <main>
+
+        <!-- Apresentação -->
+        <section class="hero">
+            <div class="container hero-conteudo">
+
+                <span class="destaque">
+                    SOLIDARIEDADE QUE TRANSFORMA
+                </span>
+
+                <h1>
+                    O que você não usa mais pode mudar uma vida.
+                </h1>
+
+                <p>
+                    Encontre doações perto de você ou ajude
+                    alguém compartilhando o que não precisa mais.
+                </p>
+
+                <form id="form-pesquisa" class="barra-pesquisa">
+
+                    <input
+                        type="search"
+                        id="campo-pesquisa"
+                        placeholder="O que você está procurando?"
+                        aria-label="Pesquisar doações">
+
+                    <button type="submit" class="botao">
+                        Buscar
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+        <!-- Categorias -->
+        <section id="categorias" class="secao container">
+
+            <h2>Explore as categorias</h2>
+
+            <p class="subtitulo">
+                Encontre o que você precisa.
+            </p>
+
+            <div id="lista-categorias" class="grade-categorias">
+
+                <p>Carregando categorias...</p>
+
+            </div>
+
+        </section>
+
+        <!-- Doações -->
+        <section id="doacoes" class="secao container">
+
+            <h2>Doações disponíveis</h2>
+
+            <p class="subtitulo">
+                Descubra oportunidades de doação perto de você.
+            </p>
+
+            <!-- Filtros -->
+            <div class="filtros">
+
+                <select id="filtro-categoria"
+                        aria-label="Filtrar categoria">
+                    <option value="">Todas as categorias</option>
+                </select>
+
+                <input type="text"
+                       id="filtro-cidade"
+                       placeholder="Cidade"
+                       aria-label="Filtrar cidade">
+
+                <input type="text"
+                       id="filtro-estado"
+                       placeholder="UF"
+                       maxlength="2"
+                       aria-label="Filtrar estado">
+
+                <input type="text"
+                       id="filtro-bairro"
+                       placeholder="Bairro"
+                       aria-label="Filtrar bairro">
+
+                <button id="botao-filtrar"
+                        class="botao"
+                        type="button">
+                    Filtrar
+                </button>
+
+            </div>
+
+            <!-- Cards preenchidos pelo JavaScript -->
+            <div id="lista-doacoes" class="grade-doacoes">
+
+                <p>Carregando doações...</p>
+
+            </div>
+
+        </section>
+
+        <!-- Incentivo à doação -->
+        <section class="convite">
+            <div class="container">
+
+                <h2>Tem algo que não utiliza mais?</h2>
+
+                <p>
+                    Sua doação pode fazer a diferença
+                    na vida de outra pessoa.
+                </p>
+
+                <a href="publicar.html" class="botao">
+                    Publicar uma doação
+                </a>
+
+            </div>
+        </section>
 
     </main>
+
+    <!-- Rodapé -->
+    <footer class="rodape">
+        <div class="container">
+
+            <h2>Doase.ja</h2>
+
+            <p>
+                Conectando pessoas. Transformando vidas.
+            </p>
+
+            <p>
+                &copy; <span id="ano-atual">2026</span>
+                Doase.ja - Todos os direitos reservados.
+            </p>
+
+        </div>
+    </footer>
+
+    <script src="JS/script.js"></script>
 
 </body>
 </html>

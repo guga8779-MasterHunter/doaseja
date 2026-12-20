@@ -1,0 +1,441 @@
+
+/* Identidade visual */
+:root {
+    --verde: #269B70;
+    --verde-escuro: #176B45;
+    --verde-claro: #DDF2E5;
+    --fundo: #F5F5F0;
+    --texto: #333B38;
+    --branco: #FFFFFF;
+    --cinza: #626C66;
+    --borda: #DFE5E1;
+}
+
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Cabeçalho */
+.cabecalho {
+    background-color: var(--branco);
+    border-bottom: 1px solid var(--borda);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navegacao {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--verde-escuro);
+}
+
+.logo span {
+    color: var(--verde);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.menu a:not(.botao):hover {
+    color: var(--verde);
+}
+
+/* Botões */
+.botao {
+    display: inline-block;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.botao:hover {
+    background-color: #105335;
+}
+
+/* Apresentação */
+.hero {
+    background: linear-gradient(
+        120deg,
+        var(--verde-claro),
+        #EEF8F2
+    );
+
+    padding: 85px 0;
+}
+
+.hero-conteudo {
+    max-width: 850px;
+    text-align: center;
+}
+
+.destaque {
+    display: inline-block;
+    color: var(--verde-escuro);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.25;
+    color: #194C39;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: var(--cinza);
+    font-size: 17px;
+}
+
+/* Pesquisa */
+.barra-pesquisa {
+    display: flex;
+    gap: 10px;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 8px;
+    background-color: var(--branco);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.barra-pesquisa input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    padding: 12px;
+    background: transparent;
+}
+
+/* Seções */
+.secao {
+    padding-top: 45px;
+    padding-bottom: 45px;
+    scroll-margin-top: 100px;
+}
+
+.secao h2 {
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.subtitulo {
+    color: var(--cinza);
+    margin-bottom: 25px;
+}
+
+/* Categorias */
+.grade-categorias {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.categoria-card {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 25px 12px;
+    text-align: center;
+    color: var(--texto);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.categoria-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--verde);
+}
+
+.categoria-icone {
+    display: block;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.categoria-card h3 {
+    font-size: 14px;
+}
+
+/* Filtros */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px;
+    margin-bottom: 28px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+.filtros input,
+.filtros select {
+    flex: 1;
+    min-width: 100px;
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: var(--branco);
+    color: var(--texto);
+}
+
+.filtros select {
+    flex: 2;
+}
+
+/* Cards de doações */
+.grade-doacoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.doacao-card {
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.doacao-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.doacao-imagem {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    background-color: var(--verde-claro);
+}
+
+.imagem-placeholder {
+    height: 210px;
+    background-color: var(--verde-claro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+}
+
+.doacao-conteudo {
+    padding: 20px;
+}
+
+.doacao-conteudo h3 {
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.etiqueta-gratuito {
+    display: inline-block;
+    color: var(--verde-escuro);
+    background-color: var(--verde-claro);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.localizacao {
+    color: var(--cinza);
+    font-size: 13px;
+    margin: 14px 0;
+}
+
+.doacao-conteudo .botao {
+    width: 100%;
+}
+
+/* Convite para doar */
+.convite {
+    background-color: var(--verde-claro);
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.convite p {
+    margin: 12px 0 24px;
+}
+
+/* Rodapé */
+.rodape {
+    background-color: #194C39;
+    color: var(--branco);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.rodape p {
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* Acessibilidade */
+:focus-visible {
+    outline: 3px solid var(--verde);
+    outline-offset: 3px;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+
+    .grade-categorias {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grade-doacoes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navegacao {
+        flex-direction: column;
+        padding: 16px 0;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 45px 0;
+    }
+
+    .grade-categorias {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grade-doacoes {
+        grid-template-columns: 1fr;
+    }
+
+    .barra-pesquisa {
+        flex-direction: column;
+    }
+
+    .filtros {
+        flex-direction: column;
+    }
+
+    .filtros input,
+    .filtros select {
+        width: 100%;
+    }
+
+    .cabecalho {
+        position: static;
+    }
+
+    .secao h2 {
+        font-size: 23px;
+    }
+}
+/* Complemento dos cards de doações */
+
+.doacao-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.doacao-imagem {
+    display: block;
+}
+
+.doacao-conteudo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.doacao-categoria {
+    color: var(--verde-escuro);
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.doacao-descricao {
+    color: var(--cinza);
+    font-size: 14px;
+    line-height: 1.6;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.doacao-conteudo .etiqueta-gratuito {
+    align-self: flex-start;
+}
+
+.doacao-conteudo .botao {
+    margin-top: auto;
+}
