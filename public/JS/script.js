@@ -304,7 +304,17 @@ async function atualizarMenuUsuario() {
 
         });
 
-        areaUsuario.append(saudacao, botaoSair);
+        const linkMinhasDoacoes = document.createElement('a');
+
+        linkMinhasDoacoes.href = 'minhas-doacoes.html';
+
+        linkMinhasDoacoes.textContent = 'Minhas doações';
+
+            areaUsuario.append(
+              saudacao,
+              linkMinhasDoacoes,
+              botaoSair
+            );
 
     } catch (erro) {
 

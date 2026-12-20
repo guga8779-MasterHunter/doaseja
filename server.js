@@ -73,6 +73,58 @@ app.use('/api/doacoes', rotasDoacoes);
 app.use('/api/usuarios', rotasUsuarios);
 
 
+// Disponibilizar imagens de doações aprovadas
+app.get('/uploads/:arquivo', async (req, res) => {
+
+    try {
+
+        const arquivo = req.params.arquivo;
+
+        if (!/^[a-f0-9-]{36}\.(jpg|png|webp)$/i.test(arquivo)) {
+
+            return res.sendStatus(404);
+        }
+
+        const [imagens] = await pool.execute(
+
+            `SELECT i.id_imagem
+             FROM imagem_doacao i
+
+             INNER JOIN doacao d
+                 ON d.id_doacao = i.id_doacao
+
+             WHERE i.url_imagem = ?
+               AND d.status_publicacao = 'APROVADA'
+               AND d.status_doacao = 'DISPONIVEL'`,
+
+            [`uploads/${arquivo}`]
+
+        );
+
+        if (imagens.length === 0) {
+
+            return res.sendStatus(404);
+        }
+
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+
+        res.setHeader('Cache-Control', 'no-store');
+
+        res.sendFile(
+            arquivo,
+            { root: path.join(__dirname, 'uploads') }
+        );
+
+    } catch (erro) {
+
+        console.error('Erro ao consultar imagem:', erro.message);
+
+        res.sendStatus(500);
+    }
+});
+
+
+
 // Inicialização do servidor
 app.listen(PORT, () => {
     console.log('====================================');

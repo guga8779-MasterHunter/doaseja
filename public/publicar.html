@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Publicar doação | Doase.ja</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <div class="container navegacao">
+
+            <a href="index.html" class="logo">
+                Doase<span>.ja</span>
+            </a>
+
+            <nav class="menu">
+                <a href="index.html">Início</a>
+
+                <a href="minhas-doacoes.html">
+                    Minhas doações
+                </a>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="container pagina-publicacao">
+
+        <h1>Publique uma doação</h1>
+
+        <p class="subtitulo">
+            O que você não usa mais pode transformar uma vida.
+        </p>
+
+        <section class="publicacao-card">
+
+            <form id="form-publicacao"
+                  enctype="multipart/form-data">
+
+                <h2>Informações da doação</h2>
+
+                <div class="campo">
+
+                    <label for="titulo">Título da doação</label>
+
+                    <input type="text"
+                           id="titulo"
+                           name="titulo"
+                           placeholder="Ex.: Bicicleta infantil"
+                           maxlength="120"
+                           required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="categoria">Categoria</label>
+
+                    <select id="categoria"
+                            name="id_categoria"
+                            required>
+
+                        <option value="">
+                            Carregando categorias...
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="descricao">Descrição</label>
+
+                    <textarea id="descricao"
+                              name="descricao"
+                              rows="5"
+                              maxlength="5000"
+                              placeholder="Descreva o item e seu estado de conservação..."
+                              required></textarea>
+
+                </div>
+
+                <hr>
+
+                <h2>Localização</h2>
+
+                <div class="campos-linha">
+
+                    <div class="campo">
+
+                        <label for="cidade">Cidade</label>
+
+                        <input type="text"
+                               id="cidade"
+                               name="cidade"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="estado">Estado (UF)</label>
+
+                        <input type="text"
+                               id="estado"
+                               name="estado"
+                               minlength="2"
+                               maxlength="2"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="bairro">Bairro</label>
+
+                    <input type="text"
+                           id="bairro"
+                           name="bairro"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+                <hr>
+
+                <h2>Fotografias</h2>
+
+                <div class="area-upload">
+
+                    <span class="icone-upload">📷</span>
+
+                    <label for="imagens">
+                        Selecionar fotografias
+                    </label>
+
+                    <input type="file"
+                           id="imagens"
+                           name="imagens"
+                           accept="image/jpeg,image/png,image/webp"
+                           multiple>
+
+                    <small>
+                        Até 5 imagens de 5 MB cada.
+                        Envio opcional.
+                    </small>
+
+                </div>
+
+                <div id="preview-imagens"
+                     class="preview-imagens"></div>
+
+                <div class="aviso-publicacao">
+
+                    Sua doação será analisada pela
+                    administração antes de aparecer
+                    na página inicial.
+
+                </div>
+
+                <div id="mensagem"
+                     class="mensagem"
+                     role="status"
+                     aria-live="polite"></div>
+
+                <button type="submit"
+                        class="botao"
+                        disabled>
+
+                    Publicar doação
+
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+
+        <h2>Doase.ja</h2>
+
+        <p>Conectando pessoas. Transformando vidas.</p>
+
+    </footer>
+
+    <script src="JS/doacoes.js"></script>
+
+</body>
+</html>
