@@ -1,0 +1,16 @@
+# Dependencias
+node_modules/
+
+# Credenciais e variaveis de ambiente
+.env
+
+# Imagens enviadas pelos usuarios
+uploads/*
+!uploads/.gitkeep
+
+# Arquivos de log
+*.log
+
+# Arquivos temporarios
+.DS_Store
+Thumbs.db

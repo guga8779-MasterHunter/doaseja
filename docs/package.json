@@ -1,0 +1,20 @@
+{
+  "name": "doaseja",
+  "version": "1.0.0",
+  "description": "Plataforma de conexão entre doadores e pessoas que buscam doações.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "doacoes",
+    "marketplace",
+    "solidariedade",
+    "nodejs",
+    "mysql"
+  ],
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true
+}
