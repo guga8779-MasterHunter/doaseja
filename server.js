@@ -5,6 +5,7 @@ const path = require('path');
 const pool = require('./src/config/database');
 const rotasDoacoes = require('./src/routes/doacoes');
 const rotasUsuarios = require('./src/routes/usuarios');
+const rotasAdmin = require('./src/routes/admin');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -123,7 +124,7 @@ app.get('/uploads/:arquivo', async (req, res) => {
     }
 });
 
-
+    app.use('/api/admin', rotasAdmin);
 
 // Inicialização do servidor
 app.listen(PORT, () => {

@@ -377,6 +377,7 @@ async function carregarDoacoes() {
 // Atualizar menu de autenticação
 async function atualizarMenuUsuario() {
 
+
     const areaUsuario = document.getElementById('area-usuario');
     const token = sessionStorage.getItem('token');
 
@@ -439,6 +440,23 @@ async function atualizarMenuUsuario() {
               linkMinhasDoacoes,
               botaoSair
             );
+
+            // Exibir acesso administrativo
+            if (usuario.tipo_usuario === 'ADMIN') {
+
+                const linkAdmin = document.createElement('a');
+
+                linkAdmin.href = 'admin.html';
+
+                linkAdmin.textContent = 'Administração';
+
+                linkAdmin.className = 'botao-secundario';
+
+                areaUsuario.insertBefore(
+                    linkAdmin,
+                    botaoSair
+                );
+            }
 
     } catch (erro) {
 

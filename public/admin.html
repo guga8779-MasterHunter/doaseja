@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Painel administrativo | Doase.ja</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="CSS/style.css">
+
+</head>
+
+<body class="admin-body">
+
+    <header class="admin-cabecalho">
+
+        <a href="index.html" class="admin-logo">
+            Doase.ja
+        </a>
+
+        <div class="admin-identificacao">
+
+            <span id="nome-admin">
+                Administração
+            </span>
+
+            <button id="botao-sair-admin"
+                    class="admin-sair"
+                    type="button">
+
+                Sair
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <div id="acesso-admin"
+         class="container">
+
+        <p id="mensagem-acesso"
+           role="status">
+
+            Verificando permissões...
+
+        </p>
+
+    </div>
+
+    <div id="painel-admin"
+         class="admin-layout"
+         hidden>
+
+        <aside class="admin-sidebar">
+
+            <p class="admin-menu-titulo">
+                ADMINISTRAÇÃO
+            </p>
+
+            <nav class="admin-menu">
+
+                <button type="button"
+                        data-secao="dashboard"
+                        class="ativo">
+
+                    ▦ Dashboard
+
+                </button>
+
+                <button type="button"
+                        data-secao="publicacoes">
+
+                    📦 Publicações
+
+                </button>
+
+                <button type="button"
+                        data-secao="usuarios">
+
+                    👥 Usuários
+
+                </button>
+
+                <a href="index.html">
+                    ← Voltar ao site
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="admin-conteudo">
+
+            <h1>Painel administrativo</h1>
+
+            <p class="subtitulo">
+                Acompanhe e gerencie a plataforma.
+            </p>
+
+            <div id="mensagem-admin"
+                 class="mensagem"
+                 role="status"
+                 aria-live="polite"></div>
+
+            <!-- Dashboard -->
+
+            <section id="secao-dashboard">
+
+                <h2>Visão geral</h2>
+
+                <div class="admin-indicadores">
+
+                    <article class="indicador">
+
+                        <span>👥 Usuários cadastrados</span>
+
+                        <strong id="total-usuarios">0</strong>
+
+                    </article>
+
+                    <article class="indicador">
+
+                        <span>📦 Total de doações</span>
+
+                        <strong id="total-doacoes">0</strong>
+
+                    </article>
+
+                    <article class="indicador indicador-pendente">
+
+                        <span>⏳ Publicações pendentes</span>
+
+                        <strong id="total-pendentes">0</strong>
+
+                    </article>
+
+                    <article class="indicador indicador-aprovada">
+
+                        <span>✓ Publicações aprovadas</span>
+
+                        <strong id="total-aprovadas">0</strong>
+
+                    </article>
+
+                    <article class="indicador indicador-rejeitada">
+
+                        <span>✕ Publicações rejeitadas</span>
+
+                        <strong id="total-rejeitadas">0</strong>
+
+                    </article>
+
+                    <article class="indicador">
+
+                        <span>🎁 Doações concluídas</span>
+
+                        <strong id="total-doadas">0</strong>
+
+                    </article>
+
+                    <article class="indicador">
+
+                        <span>🐾 Animais adotados</span>
+
+                        <strong id="total-adotadas">0</strong>
+
+                    </article>
+
+                </div>
+
+                <div class="admin-bloco">
+
+                    <h2>Moderação de publicações</h2>
+
+                    <p>
+                        Consulte as doações que aguardam
+                        aprovação administrativa.
+                    </p>
+
+                    <button id="botao-ver-pendentes"
+                            class="botao"
+                            type="button">
+
+                        Ver publicações pendentes
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- Publicações -->
+
+            <section id="secao-publicacoes" hidden>
+
+                <div class="admin-secao-cabecalho">
+
+                    <h2>Gerenciar publicações</h2>
+
+                    <div class="campo">
+
+                        <label for="filtro-publicacao">
+                            Status da publicação
+                        </label>
+
+                        <select id="filtro-publicacao">
+
+                            <option value="">
+                                Todas
+                            </option>
+
+                            <option value="PENDENTE">
+                                Pendentes
+                            </option>
+
+                            <option value="APROVADA">
+                                Aprovadas
+                            </option>
+
+                            <option value="REJEITADA">
+                                Rejeitadas
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div id="lista-publicacoes"
+                     class="admin-publicacoes"></div>
+
+            </section>
+
+            <!-- Usuários -->
+
+            <section id="secao-usuarios" hidden>
+
+                <h2>Usuários cadastrados</h2>
+
+                <div class="admin-tabela-container">
+
+                    <table class="admin-tabela">
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Localização</th>
+                                <th>Perfil</th>
+                                <th>Cadastro</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="lista-usuarios">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="JS/admin.js"></script>
+
+</body>
+</html>

@@ -93,7 +93,52 @@ function somenteAdmin(req, res, next) {
     next();
 }
 
+// Verificar autorização administrativa
+async function autorizarAdmin(req, res, next) {
+
+    try {
+
+        const [usuarios] = await pool.execute(
+
+            `SELECT id_usuario, tipo_usuario
+             FROM usuario
+             WHERE id_usuario = ?`,
+
+            [req.usuario.id_usuario]
+
+        );
+
+        if (usuarios.length === 0) {
+
+            return res.status(401).json({
+                mensagem: 'Usuário não encontrado.'
+            });
+        }
+
+        if (usuarios[0].tipo_usuario !== 'ADMIN') {
+
+            return res.status(403).json({
+                mensagem: 'Acesso restrito aos administradores.'
+            });
+        }
+
+        next();
+
+    } catch (erro) {
+
+        console.error(
+            'Erro ao verificar autorização:',
+            erro.message
+        );
+
+        return res.status(500).json({
+            mensagem: 'Erro ao verificar autorização.'
+        });
+    }
+}
+
 module.exports = {
     autenticar,
-    somenteAdmin
+    somenteAdmin,
+    autorizarAdmin,
 };
